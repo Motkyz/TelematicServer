@@ -23,45 +23,19 @@ public class DeviceEntity {
     private String imeiName;
 
     @Getter
-    @Column(name = "device_type")
-    private String deviceType;
-
-    @Getter
-    @Column(name = "cliend_id")
-    private Long clientId;
+    @Column(name = "user_id")
+    private UUID userId;
 
     @Getter
     @Column(name = "black_date")
     private Instant blackDate;
 
     @Getter
+    @Column(name = "license_date")
+    private Instant licenseDate;
+
+    @Getter
     private String password;
-
-    @Getter
-    @Column(name = "last_session")
-    private Instant lastSession;
-
-    @Getter
-    @Column(name = "list_size")
-    private Long lastSize;
-
-    @Getter
-    @Column(name = "last_id")
-    private Long lastId;
-
-    @Getter
-    @Column(name = "upload_id")
-    private Long uploadId;
-
-    @Getter
-    @Column(name = "query_id")
-    private Long queryId;
-
-    @Getter
-    private String comment;
-
-    @Getter
-    private String number;
 
     @Getter
     private String model;
@@ -70,37 +44,79 @@ public class DeviceEntity {
     private String remark;
 
     @Getter
-    @Column(name = "comment_time")
-    private Instant commentTime;
-
-    @Getter
-    @Column(name = "check_time")
-    private Instant checkTime;
-
-    @Getter
-    @Column(name = "license_time")
-    private Instant licenseTime;
-
-    @Getter
-    @Column(name = "limit_time")
-    private Instant limitTime;
-
-    @Getter
-    @Column(name = "activate_time")
-    private Instant activateTime;
-
-    @Getter
-    private Double balance;
+    private Boolean state;
 
     @Getter
     @Column(name = "last_activity")
     private Instant lastActivity;
 
     @Getter
+    @Column(name = "list_size")
+    private Long lastSize;
+
+    @Getter
     @Column(name = "input_mapper")
     private byte[] inputMapper;
 
     @Getter
-    @Column(name = "simCard")
-    private String simCard;
+    @Column(name = "created_at")
+    private Instant createdAt;
+
+    @Getter
+    @Column(name = "updated_at")
+    private Instant updatedAt;
+
+//    @Getter
+//    @Column(name = "device_type")
+//    private String deviceType;
+
+//    @Getter
+//    @Column(name = "last_session")
+//    private Instant lastSession;
+//
+
+//    @Getter
+//    @Column(name = "last_id")
+//    private Long lastId;
+
+//    @Getter
+//    @Column(name = "upload_id")
+//    private Long uploadId;
+//
+//    @Getter
+//    @Column(name = "query_id")
+//    private Long queryId;
+
+//    @Getter
+//    private String comment;
+//
+//    @Getter
+//    private String number;
+
+//    @Getter
+//    @Column(name = "comment_time")
+//    private Instant commentTime;
+//
+//    @Getter
+//    @Column(name = "check_time")
+//    private Instant checkTime;
+
+//    @Getter
+//    @Column(name = "license_time")
+//    private Instant licenseTime;
+//
+//    @Getter
+//    @Column(name = "limit_time")
+//    private Instant limitTime;
+//
+//    @Getter
+//    @Column(name = "activate_time")
+//    private Instant activateTime;
+
+//    @Getter
+//    private Double balance;
+
+//    @Getter
+//    @Column(name = "simCard")
+//    private String simCard;
 }

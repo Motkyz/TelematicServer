@@ -1,6 +1,6 @@
 package org.example.persistencemodule.infrastructure.outbound.mappers;
 
-import domain.DeviceModel;
+import org.example.shared.domain.DeviceModel;
 import lombok.experimental.UtilityClass;
 import org.example.persistencemodule.infrastructure.outbound.entity.DeviceEntity;
 
@@ -12,28 +12,32 @@ public class DeviceMapper {
         return new DeviceEntity(
                 model.id(),
                 model.imeiName(),
-                model.deviceType(),
-                model.clientId(),
+//                model.deviceType(),
+                model.userId(),
                 model.blackDate(),
+                model.licenseDate(),
                 model.password(),
-                model.lastSession(),
-                model.lastSize(),
-                model.lastId(),
-                model.uploadId(),
-                model.queryId(),
-                model.comment(),
-                model.number(),
+//                model.lastSession(),
+//                model.lastId(),
+//                model.uploadId(),
+//                model.queryId(),
+//                model.comment(),
+//                model.number(),
                 model.model(),
                 model.remark(),
-                model.commentTime(),
-                model.checkTime(),
-                model.licenseTime(),
-                model.limitTime(),
-                model.activateTime(),
-                model.balance(),
+                model.state(),
+//                model.commentTime(),
+//                model.checkTime(),
+//                model.licenseTime(),
+//                model.limitTime(),
+//                model.activateTime(),
+//                model.balance(),
                 model.lastActivity(),
+                model.lastSize(),
                 model.inputMapper(),
-                model.simCard()
+//                model.simCard()
+                model.createdAt(),
+                model.updatedAt()
         );
     }
 
@@ -42,28 +46,32 @@ public class DeviceMapper {
         return new DeviceModel(
                 entity.getId(),
                 entity.getImeiName(),
-                entity.getDeviceType(),
-                entity.getClientId(),
+                entity.getUserId(),
                 entity.getBlackDate(),
+                entity.getLicenseDate(),
                 entity.getPassword(),
-                entity.getLastSession(),
                 entity.getLastSize(),
-                entity.getLastId(),
-                entity.getUploadId(),
-                entity.getQueryId(),
-                entity.getComment(),
-                entity.getNumber(),
                 entity.getModel(),
                 entity.getRemark(),
-                entity.getCommentTime(),
-                entity.getCheckTime(),
-                entity.getLicenseTime(),
-                entity.getLimitTime(),
-                entity.getActivateTime(),
-                entity.getBalance(),
+                entity.getState(),
                 entity.getLastActivity(),
                 entity.getInputMapper(),
-                entity.getSimCard()
+                entity.getCreatedAt(),
+                entity.getUpdatedAt()
+//                entity.getDeviceType(),
+//                entity.getLastSession(),
+//                entity.getLastId(),
+//                entity.getUploadId(),
+//                entity.getQueryId(),
+//                entity.getComment(),
+//                entity.getNumber(),
+//                entity.getCommentTime(),
+//                entity.getCheckTime(),
+//                entity.getLicenseTime(),
+//                entity.getLimitTime(),
+//                entity.getActivateTime(),
+//                entity.getBalance(),
+//                entity.getSimCard()
         );
     }
 }

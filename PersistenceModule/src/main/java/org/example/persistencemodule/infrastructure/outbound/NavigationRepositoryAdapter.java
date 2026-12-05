@@ -1,6 +1,6 @@
 package org.example.persistencemodule.infrastructure.outbound;
 
-import domain.NavigationModel;
+import org.example.shared.domain.NavigationModel;
 import jakarta.transaction.Transactional;
 import lombok.experimental.ExtensionMethod;
 import org.example.persistencemodule.infrastructure.outbound.entity.NavigationEntity;
@@ -8,7 +8,7 @@ import org.example.persistencemodule.infrastructure.outbound.mappers.NavigationM
 import org.example.persistencemodule.infrastructure.outbound.repository.JpaNavigationRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-import port.out.NavigationRepository;
+import org.example.shared.port.out.NavigationRepository;
 
 @Repository
 @ExtensionMethod(NavigationMapper.class)

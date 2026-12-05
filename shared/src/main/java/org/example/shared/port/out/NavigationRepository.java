@@ -1,6 +1,6 @@
-package port.out;
+package org.example.shared.port.out;
 
-import domain.NavigationModel;
+import org.example.shared.domain.NavigationModel;
 
 public interface NavigationRepository {
 
