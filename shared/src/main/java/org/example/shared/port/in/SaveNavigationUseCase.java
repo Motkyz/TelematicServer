@@ -1,6 +1,6 @@
-package port.in;
+package org.example.shared.port.in;
 
-import domain.NavigationModel;
+import org.example.shared.domain.NavigationModel;
 
 public interface SaveNavigationUseCase {
     NavigationModel save(NavigationModel model);

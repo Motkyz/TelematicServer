@@ -46,61 +46,65 @@ public class NavigationEntity {
     private Double longitude;
 
     @Getter
-    private Double altitude;
-
-    @Getter
-    @Column(name = "speed_kmh")
-    private Double speedKmh;
-
-    @Getter
-    private Float direction;
-
-    @Getter
-    private Float acceleration;
+    private String message;
 
     @Getter
     @Column(name = "coords_valid")
     private Boolean coordsValid;
 
     @Getter
-    @Column(name = "satellites_count")
-    private Integer satellitesCount;
+    @Column(name = "created_at")
+    private Instant createdAt;
 
-    @Getter
-    @Column(name = "glonass_count")
-    private Integer glonassCount;
+//    @Getter
+//    private Double altitude;
 
-    @Getter
-    private Double hdop;
+//    @Getter
+//    @Column(name = "speed_kmh")
+//    private Double speedKmh;
+//
+//    @Getter
+//    private Float direction;
+//
+//    @Getter
+//    private Float acceleration;
 
-    @Getter
-    private Double vdop;
+//    @Getter
+//    @Column(name = "satellites_count")
+//    private Integer satellitesCount;
+//
+//    @Getter
+//    @Column(name = "glonass_count")
+//    private Integer glonassCount;
+//
+//    @Getter
+//    private Double hdop;
+//
+//    @Getter
+//    private Double vdop;
 
-    @Getter
-    private Float voltage;
+//    @Getter
+//    private Float voltage;
+//
+//    @Getter
+//    @Column(name = "native_flags")
+//    private Long nativeFlags;
+//
+//    @Getter
+//    private Long flags;
+//
+//    @Getter
+//    private byte[] filter;
+//
+//    @Getter
+//    private Integer mileage;
 
-    @Getter
-    @Column(name = "native_flags")
-    private Long nativeFlags;
-
-    @Getter
-    private Long flags;
-
-    @Getter
-    private byte[] filter;
-
-    @Getter
-    private Integer mileage;
-
-    @Getter
-    private String message;
-
-    @Getter
-    @JdbcTypeCode(SqlTypes.JSON)
-    @Column(name = "general_inputs", columnDefinition = "jsonb")
-    private Map<Integer, List<Long>> generalInputs;
-
-    @Getter
-    @Column(name = "extra_hex")
-    private byte[][] extraHex;
+//    @Getter
+//    @JdbcTypeCode(SqlTypes.JSON)
+//    @Column(name = "general_inputs", columnDefinition = "jsonb")
+//    private Map<Integer, List<Long>> generalInputs;
+//
+//    @Getter
+//    @Column(name = "extra_hex")
+//    private byte[][] extraHex;
 }

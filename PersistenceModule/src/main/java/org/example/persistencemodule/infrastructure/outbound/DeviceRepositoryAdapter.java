@@ -1,6 +1,6 @@
 package org.example.persistencemodule.infrastructure.outbound;
 
-import domain.DeviceModel;
+import org.example.shared.domain.DeviceModel;
 import jakarta.transaction.Transactional;
 import lombok.experimental.ExtensionMethod;
 import org.example.persistencemodule.infrastructure.outbound.entity.DeviceEntity;
@@ -8,7 +8,7 @@ import org.example.persistencemodule.infrastructure.outbound.mappers.DeviceMappe
 import org.example.persistencemodule.infrastructure.outbound.repository.JpaDeviceRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-import port.out.DeviceRepository;
+import org.example.shared.port.out.DeviceRepository;
 
 @Repository
 @ExtensionMethod(DeviceMapper.class)

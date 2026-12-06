@@ -1,6 +1,6 @@
 package org.example.persistencemodule.infrastructure.outbound.mappers;
 
-import domain.NavigationModel;
+import org.example.shared.domain.NavigationModel;
 import lombok.experimental.UtilityClass;
 import org.example.persistencemodule.infrastructure.outbound.entity.NavigationEntity;
 
@@ -17,23 +17,24 @@ public class NavigationMapper {
                 model.deviceTime(),
                 model.latitude(),
                 model.longitude(),
-                model.altitude(),
-                model.speedKmh(),
-                model.direction(),
-                model.acceleration(),
-                model.coordsValid(),
-                model.satellitesCount(),
-                model.glonassCount(),
-                model.hdop(),
-                model.vdop(),
-                model.voltage(),
-                model.nativeFlags(),
-                model.flags(),
-                model.filter(),
-                model.mileage(),
                 model.message(),
-                model.generalInputs(),
-                model.extraHex()
+                model.coordsValid(),
+                model.createdAt()
+//                model.altitude(),
+//                model.speedKmh(),
+//                model.direction(),
+//                model.acceleration(),
+//                model.satellitesCount(),
+//                model.glonassCount(),
+//                model.hdop(),
+//                model.vdop(),
+//                model.voltage(),
+//                model.nativeFlags(),
+//                model.flags(),
+//                model.filter(),
+//                model.mileage(),
+//                model.generalInputs(),
+//                model.extraHex()
         );
     }
 
@@ -47,23 +48,24 @@ public class NavigationMapper {
                 entity.getDeviceTime(),
                 entity.getLatitude(),
                 entity.getLongitude(),
-                entity.getAltitude(),
-                entity.getSpeedKmh(),
-                entity.getDirection(),
-                entity.getAcceleration(),
                 entity.getCoordsValid(),
-                entity.getSatellitesCount(),
-                entity.getGlonassCount(),
-                entity.getHdop(),
-                entity.getVdop(),
-                entity.getVoltage(),
-                entity.getNativeFlags(),
-                entity.getFlags(),
-                entity.getFilter(),
-                entity.getMileage(),
                 entity.getMessage(),
-                entity.getGeneralInputs(),
-                entity.getExtraHex()
+                entity.getCreatedAt()
+//                entity.getAltitude(),
+//                entity.getSpeedKmh(),
+//                entity.getDirection(),
+//                entity.getAcceleration(),
+//                entity.getSatellitesCount(),
+//                entity.getGlonassCount(),
+//                entity.getHdop(),
+//                entity.getVdop(),
+//                entity.getVoltage(),
+//                entity.getNativeFlags(),
+//                entity.getFlags(),
+//                entity.getFilter(),
+//                entity.getMileage(),
+//                entity.getGeneralInputs(),
+//                entity.getExtraHex()
         );
     }
 }

@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: app
+  config:
+    import:
+      - classpath:persistence-application.yaml
+      - classpath:admin-application.yaml

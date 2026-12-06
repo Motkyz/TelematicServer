@@ -1,10 +1,10 @@
 package org.example.persistencemodule.application;
 
-import domain.DeviceModel;
+import org.example.shared.domain.DeviceModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import port.in.SaveDeviceUseCase;
-import port.out.DeviceRepository;
+import org.example.shared.port.in.SaveDeviceUseCase;
+import org.example.shared.port.out.DeviceRepository;
 
 @Service
 public class DeviceService implements SaveDeviceUseCase {
