@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<aside class="sidebar" th:fragment="sidebar">
+
+    <div class="sidebar-logo">
+        <div class="logo-icon">A</div>
+        <span>Admin Panel</span>
+    </div>
+
+    <div class="sidebar-section">
+        <span class="section-title">УПРАВЛЕНИЕ</span>
+
+        <nav class="navigation">
+
+            <a th:href="@{/admin}"
+               th:classappend="${currentPage == 'dashboard'} ? ' active' : ''"
+               class="nav-item">
+                <span class="nav-icon">◫</span>
+                <span>Обзор</span>
+            </a>
+
+            <a th:href="@{/admin/devices}"
+               th:classappend="${currentPage == 'devices'} ? ' active' : ''"
+               class="nav-item">
+                <span class="nav-icon">▣</span>
+                <span>Девайсы</span>
+            </a>
+
+            <a th:href="@{/admin/users}"
+               th:classappend="${currentPage == 'users'} ? ' active' : ''"
+               class="nav-item">
+                <span class="nav-icon">♙</span>
+                <span>Пользователи</span>
+            </a>
+
+            <a th:href="@{/admin/receivers}"
+               th:classappend="${currentPage == 'receivers'} ? ' active' : ''"
+               class="nav-item">
+                <span class="nav-icon">⚲</span>
+                <span>Приёмники</span>
+            </a>
+
+            <a th:href="@{/admin/transmitters}"
+               th:classappend="${currentPage == 'transmitters'} ? ' active' : ''"
+               class="nav-item">
+                <span class="nav-icon">⇄</span>
+                <span>Ретрансляторы</span>
+            </a>
+
+        </nav>
+    </div>
+
+    <div class="sidebar-section">
+        <span class="section-title">СИСТЕМА</span>
+
+        <nav class="navigation">
+            <a th:href="@{/admin/settings}"
+               th:classappend="${currentPage == 'settings'} ? ' active' : ''"
+               class="nav-item">
+                <span class="nav-icon">⚙</span>
+                <span>Настройки</span>
+            </a>
+        </nav>
+    </div>
+
+    <div class="sidebar-footer">
+        <div class="user-avatar">AD</div>
+        <div class="user-info">
+            <span class="user-name">Administrator</span>
+            <span class="user-role">System Admin</span>
+        </div>
+    </div>
+
+</aside>
+
+</body>
+</html>

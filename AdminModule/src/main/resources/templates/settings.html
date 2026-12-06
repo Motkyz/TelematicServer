@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Настройки | Admin Panel</title>
+
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <div th:replace="~{sidebar :: sidebar}"></div>
+
+    <main class="main-content">
+
+        <div th:replace="~{topbar :: topbar}"></div>
+        <div>
+            <h2>Пока что пусто</h2>
+            <p>совсем</p>
+        </div>
+
+    </main>
+
+</div>
+
+<script th:src="@{/js/admin.js}"></script>
+
+</body>
+</html>
