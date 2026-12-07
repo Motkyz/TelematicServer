@@ -1,60 +1,56 @@
 package org.example.persistencemodule.infrastructure.outbound.entity;
 
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import org.hibernate.annotations.JdbcTypeCode;
-import org.hibernate.annotations.Type;
-import org.hibernate.type.SqlTypes;
+import lombok.Setter;
 
 import java.time.Instant;
-import java.util.List;
-import java.util.Map;
 import java.util.UUID;
 
 @AllArgsConstructor
 @NoArgsConstructor
+@Getter
+@Setter
 @Entity
 @Table(name = "navigations")
 public class NavigationEntity {
 
-    @Getter
     @Id
-    private UUID id;
+    @Column(name = "id", nullable = false)
+    private UUID id = UUID.randomUUID();
 
-    @Getter
-    @Column(name = "device_id")
+    @Column(name = "device_id", nullable = false)
     private UUID deviceId;
 
-    @Getter
-    @Column(name = "raw_data_id")
+    @Column(name = "raw_data_id", nullable = false)
     private UUID rawDataId;
 
-    @Getter
-    @Column(name = "server_time")
+    @Column(name = "server_time", nullable = false)
     private Instant serverTime;
 
-    @Getter
     @Column(name = "device_time")
     private Instant deviceTime;
 
-    @Getter
+    @Column(name = "latitude")
     private Double latitude;
 
-    @Getter
+    @Column(name = "longitude")
     private Double longitude;
 
-    @Getter
-    private String message;
-
-    @Getter
-    @Column(name = "coords_valid")
+    @Column(name = "coords_valid", nullable = false)
     private Boolean coordsValid;
 
-    @Getter
-    @Column(name = "created_at")
-    private Instant createdAt;
+    @Column(name = "message")
+    private String message;
+
+    @Column(name = "created_at", nullable = false)
+    private Instant createdAt = Instant.now();
+
 
 //    @Getter
 //    private Double altitude;

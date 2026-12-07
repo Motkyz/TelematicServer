@@ -8,63 +8,68 @@ import lombok.NoArgsConstructor;
 import java.time.Instant;
 import java.util.UUID;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.time.Instant;
+import java.util.UUID;
+
 @AllArgsConstructor
 @NoArgsConstructor
+@Getter
+@Setter
 @Entity
 @Table(name = "devices")
 public class DeviceEntity {
 
     @Id
-    @Getter
-    private UUID id;
+    @Column(name = "id", nullable = false)
+    private UUID id = UUID.randomUUID();
 
-    @Getter
-    @Column(name = "imei_name")
+    @Column(name = "imei_name", nullable = false, length = 50)
     private String imeiName;
 
-    @Getter
-    @Column(name = "user_id")
+    @Column(name = "user_id", nullable = false)
     private UUID userId;
 
-    @Getter
     @Column(name = "black_date")
     private Instant blackDate;
 
-    @Getter
     @Column(name = "license_date")
     private Instant licenseDate;
 
-    @Getter
+    @Column(name = "password", nullable = false, length = 50)
     private String password;
 
-    @Getter
-    private String model;
-
-    @Getter
-    private String remark;
-
-    @Getter
-    private Boolean state;
-
-    @Getter
-    @Column(name = "last_activity")
+    @Column(name = "last_activity", nullable = false)
     private Instant lastActivity;
 
-    @Getter
-    @Column(name = "list_size")
-    private Long lastSize;
+    @Column(name = "last_size", nullable = false)
+    private Long lastSize = 0L;
 
-    @Getter
+    @Column(name = "model", length = 256)
+    private String model = "";
+
+    @Column(name = "remark")
+    private String remark;
+
     @Column(name = "input_mapper")
     private byte[] inputMapper;
 
-    @Getter
-    @Column(name = "created_at")
-    private Instant createdAt;
+    @Column(name = "state")
+    private Boolean state;
 
-    @Getter
-    @Column(name = "updated_at")
-    private Instant updatedAt;
+    @Column(name = "created_at")
+    private Instant createdAt = Instant.now();
+
+    @Column(name = "update_at")
+    private Instant updatedAt = Instant.now();
 
 //    @Getter
 //    @Column(name = "device_type")
