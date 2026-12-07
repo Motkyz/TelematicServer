@@ -5,3 +5,4 @@ spring:
     import:
       - classpath:persistence-application.yaml
       - classpath:admin-application.yaml
+      - classpath:receiver-application.yaml

@@ -22,6 +22,7 @@ dependencies {
     implementation(project(":shared"))
     implementation(project(":AdminModule"))
     implementation(project(":PersistenceModule"))
+    implementation(project(":ReceiverModule"))
     implementation("org.springframework.boot:spring-boot-starter")
     compileOnly("org.projectlombok:lombok")
     annotationProcessor("org.projectlombok:lombok")
