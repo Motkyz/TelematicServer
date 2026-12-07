@@ -1,9 +1,6 @@
 package org.example.persistencemodule.infrastructure.outbound.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -27,14 +24,16 @@ public class TransmitterEntity {
     @Column(name = "name")
     private String name;
 
-    @Column(name = "user_id", nullable = false)
-    private UUID userId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private UserEntity user;
 
     @Column(name = "host", nullable = false)
     private String host;
 
-    @Column(name = "protocol_id", nullable = false)
-    private UUID protocolId;
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "protocol_id", nullable = false)
+    private ProtocolEntity protocol;
 
     @Column(name = "state", nullable = false)
     private Boolean state = false;

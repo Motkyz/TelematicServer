@@ -1,9 +1,6 @@
 package org.example.persistencemodule.infrastructure.outbound.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -24,11 +21,13 @@ public class UserEntity {
     @Column(name = "id", nullable = false)
     private UUID id = UUID.randomUUID();;
 
-    @Column(name = "company_id", nullable = false)
-    private UUID companyId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "company_id", nullable = false)
+    private CompanyEntity company;
 
-    @Column(name = "parent_id")
-    private UUID parentId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "parent_id")
+    private UserEntity parent;
 
     @Column(name = "name", nullable = false)
     private String name;

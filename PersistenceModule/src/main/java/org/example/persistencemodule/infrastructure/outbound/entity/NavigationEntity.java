@@ -1,9 +1,6 @@
 package org.example.persistencemodule.infrastructure.outbound.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -24,11 +21,13 @@ public class NavigationEntity {
     @Column(name = "id", nullable = false)
     private UUID id = UUID.randomUUID();
 
-    @Column(name = "device_id", nullable = false)
-    private UUID deviceId;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "device_id", nullable = false)
+    private DeviceEntity device;
 
-    @Column(name = "raw_data_id", nullable = false)
-    private UUID rawDataId;
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "raw_data_id", nullable = false)
+    private RawNavigationEntity rawData;
 
     @Column(name = "server_time", nullable = false)
     private Instant serverTime;
