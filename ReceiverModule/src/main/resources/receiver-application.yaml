@@ -3,3 +3,20 @@ server:
 spring:
   application:
     name: ReceiverModule
+  rabbitmq:
+    host: ${RABBIT_HOST:localhost}
+    port: 5672
+    username: ${RABBIT_USER:guest}
+    password: ${RABBIT_PASSWORD:guest}
+tcp:
+  receiver:
+    port: 9001
+    protocol: wialon-ips
+    max-frame-size: 8192
+    boss-threads: 1
+    worker-threads: 0
+    so-backlog: 1024
+    tcp-no-delay: true
+    so-keep-alive: true
+    connect-timeout-ms: 10000
+    idle-timeout-sec: 120
