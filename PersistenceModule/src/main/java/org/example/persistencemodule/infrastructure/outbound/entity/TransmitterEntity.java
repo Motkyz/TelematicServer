@@ -44,7 +44,7 @@ public class TransmitterEntity {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt = Instant.now();
 
-    @Column(name = "update_at")
+    @Column(name = "updated_at")
     private Instant updatedAt = Instant.now();
 
     @Column(name = "error_ignoring", nullable = false)

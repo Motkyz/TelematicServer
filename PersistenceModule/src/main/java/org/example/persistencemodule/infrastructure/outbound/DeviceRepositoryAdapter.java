@@ -1,5 +1,7 @@
 package org.example.persistencemodule.infrastructure.outbound;
 
+import org.example.persistencemodule.infrastructure.outbound.entity.UserEntity;
+import org.example.persistencemodule.infrastructure.outbound.repository.JpaUserRepository;
 import org.example.shared.domain.DeviceModel;
 import jakarta.transaction.Transactional;
 import lombok.experimental.ExtensionMethod;
@@ -19,10 +21,15 @@ import java.util.UUID;
 public class DeviceRepositoryAdapter implements DeviceRepository {
 
     private final JpaDeviceRepository repository;
+    private final JpaUserRepository userRepository;
 
     @Autowired
-    public DeviceRepositoryAdapter(JpaDeviceRepository repository) {
+    public DeviceRepositoryAdapter(
+            JpaDeviceRepository repository,
+            JpaUserRepository userRepository
+    ) {
         this.repository = repository;
+        this.userRepository = userRepository;
     }
 
     @Override
@@ -48,7 +55,9 @@ public class DeviceRepositoryAdapter implements DeviceRepository {
     @Override
     @Transactional
     public DeviceModel save(DeviceModel model) {
-        DeviceEntity entity = model.toEntity();
+
+        UserEntity user = userRepository.getReferenceById(model.userId());
+        DeviceEntity entity = model.toEntity(user);
         DeviceEntity saved = repository.save(entity);
         return saved.toDomain();
     }

@@ -18,19 +18,5 @@ public record DeviceModel(
         byte[] inputMapper,
         Instant createdAt,
         Instant updatedAt
-//        String deviceType,
-//        Instant lastSession,
-//        Long lastId,
-//        Long uploadId,
-//        Long queryId,
-//        String comment,
-//        String number,
-//        Instant commentTime,
-//        Instant checkTime,
-//        Instant licenseTime,
-//        Instant limitTime,
-//        Instant activateTime,
-//        Double balance,
-//        String simCard
 ) {
 }

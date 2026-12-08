@@ -60,69 +60,15 @@ public class DeviceEntity {
     @Column(name = "remark")
     private String remark;
 
-    @Column(name = "input_mapper")
-    private byte[] inputMapper;
-
     @Column(name = "state")
     private Boolean state;
+
+    @Column(name = "input_mapper")
+    private byte[] inputMapper;
 
     @Column(name = "created_at")
     private Instant createdAt = Instant.now();
 
-    @Column(name = "update_at")
+    @Column(name = "updated_at")
     private Instant updatedAt = Instant.now();
-
-//    @Getter
-//    @Column(name = "device_type")
-//    private String deviceType;
-
-//    @Getter
-//    @Column(name = "last_session")
-//    private Instant lastSession;
-//
-
-//    @Getter
-//    @Column(name = "last_id")
-//    private Long lastId;
-
-//    @Getter
-//    @Column(name = "upload_id")
-//    private Long uploadId;
-//
-//    @Getter
-//    @Column(name = "query_id")
-//    private Long queryId;
-
-//    @Getter
-//    private String comment;
-//
-//    @Getter
-//    private String number;
-
-//    @Getter
-//    @Column(name = "comment_time")
-//    private Instant commentTime;
-//
-//    @Getter
-//    @Column(name = "check_time")
-//    private Instant checkTime;
-
-//    @Getter
-//    @Column(name = "license_time")
-//    private Instant licenseTime;
-//
-//    @Getter
-//    @Column(name = "limit_time")
-//    private Instant limitTime;
-//
-//    @Getter
-//    @Column(name = "activate_time")
-//    private Instant activateTime;
-
-//    @Getter
-//    private Double balance;
-
-//    @Getter
-//    @Column(name = "simCard")
-//    private String simCard;
 }

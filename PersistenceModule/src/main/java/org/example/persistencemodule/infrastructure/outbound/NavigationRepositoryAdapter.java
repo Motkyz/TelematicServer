@@ -1,5 +1,9 @@
 package org.example.persistencemodule.infrastructure.outbound;
 
+import org.example.persistencemodule.infrastructure.outbound.entity.DeviceEntity;
+import org.example.persistencemodule.infrastructure.outbound.entity.RawNavigationEntity;
+import org.example.persistencemodule.infrastructure.outbound.repository.JpaDeviceRepository;
+import org.example.persistencemodule.infrastructure.outbound.repository.JpaRawNavigationRepository;
 import org.example.shared.domain.NavigationModel;
 import jakarta.transaction.Transactional;
 import lombok.experimental.ExtensionMethod;
@@ -20,10 +24,18 @@ import java.util.UUID;
 public class NavigationRepositoryAdapter implements NavigationRepository {
 
     private final JpaNavigationRepository repository;
+    private final JpaRawNavigationRepository rawRepository;
+    private final JpaDeviceRepository deviceRepository;
 
     @Autowired
-    public NavigationRepositoryAdapter(JpaNavigationRepository repository) {
+    public NavigationRepositoryAdapter(
+            JpaNavigationRepository repository,
+            JpaRawNavigationRepository rawRepository,
+            JpaDeviceRepository deviceRepository
+    ) {
         this.repository = repository;
+        this.rawRepository = rawRepository;
+        this.deviceRepository = deviceRepository;
     }
 
 
@@ -45,7 +57,11 @@ public class NavigationRepositoryAdapter implements NavigationRepository {
     @Override
     @Transactional
     public NavigationModel save(NavigationModel model) {
-        NavigationEntity entity = model.toEntity();
+
+        RawNavigationEntity raw = rawRepository.getReferenceById(model.rawDataId());
+        DeviceEntity device = deviceRepository.getReferenceById(model.deviceId());
+
+        NavigationEntity entity = model.toEntity(raw, device);
         NavigationEntity saved = repository.save(entity);
         return saved.toDomain();
     }

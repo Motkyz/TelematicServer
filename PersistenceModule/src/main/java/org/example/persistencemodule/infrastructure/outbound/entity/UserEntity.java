@@ -61,8 +61,4 @@ public class UserEntity {
 
     @Column(name = "updated_at")
     private Instant updatedAt = Instant.now();
-
-    //    @Column(name = "serial")
-    //    private byte[] serial;
-
 }

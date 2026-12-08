@@ -16,20 +16,5 @@ public record NavigationModel(
         Boolean coordsValid,
         String message,
         Instant createdAt
-//        Double altitude,
-//        Double speedKmh,
-//        Float direction,
-//        Float acceleration,
-//        Integer satellitesCount,
-//        Integer glonassCount,
-//        Double hdop,
-//        Double vdop,
-//        Float voltage,
-//        Long nativeFlags,
-//        Long flags,
-//        byte[] filter,
-//        Integer mileage,
-//        Map<Integer, List<Long>> generalInputs,
-//        byte[][] extraHex
 ) {
 }
