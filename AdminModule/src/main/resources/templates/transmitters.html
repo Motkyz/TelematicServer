@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Ретрансляторы | Admin Panel</title>
+
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
+</head>
+<body>
+
+<div class="admin-layout">
+
+    <div th:replace="~{sidebar :: sidebar}"></div>
+
+    <main class="main-content">
+
+        <div th:replace="~{topbar :: topbar}"></div>
+
+        <section class="dashboard-content">
+
+            <div class="welcome-block">
+                <div>
+                    <h2>Управление ретрансляторами</h2>
+                    <p>Просмотр и управление ретрансляторами системы.</p>
+                </div>
+            </div>
+
+            <div class="content-panel">
+
+                <div class="panel-header">
+                    <div>
+                        <h3>Список ретрансляторов</h3>
+                        <p>Зарегистрированные ретрансляторы системы</p>
+                    </div>
+                </div>
+
+                <div class="empty-state">
+                    <div class="empty-icon">⇄</div>
+                    <h3>Ретрансляторы отсутствуют</h3>
+                    <p>Данные о ретрансляторах пока недоступны.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script th:src="@{/js/admin.js}"></script>
+
+</body>
+</html>

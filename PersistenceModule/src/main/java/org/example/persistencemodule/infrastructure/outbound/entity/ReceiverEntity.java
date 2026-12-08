@@ -1,0 +1,55 @@
+package org.example.persistencemodule.infrastructure.outbound.entity;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.time.Instant;
+import java.util.UUID;
+
+@AllArgsConstructor
+@NoArgsConstructor
+@Getter
+@Setter
+@Entity
+@Table(name = "receivers")
+public class ReceiverEntity {
+
+    @Id
+    @Column(name = "id", nullable = false)
+    private UUID id = UUID.randomUUID();
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id", nullable = false)
+    private UserEntity user;
+
+    @Column(name = "name")
+    private String name;
+
+    @Column(name = "port", nullable = false)
+    private Integer port;
+
+    @OneToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "protocol_id", nullable = false)
+    private ProtocolEntity protocol;
+
+    @Column(name = "state", nullable = false)
+    private Boolean state = false;
+
+    @Column(name = "timeout")
+    private Integer timeout;
+
+    @Column(name = "threads_count")
+    private Integer threadsCount;
+
+    @Column(name = "last_active")
+    private Instant lastActive;
+
+    @Column(name = "created_at", nullable = false)
+    private Instant createdAt = Instant.now();
+
+    @Column(name = "updated_at")
+    private Instant updatedAt = Instant.now();
+}
