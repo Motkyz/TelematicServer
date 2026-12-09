@@ -16,19 +16,6 @@ public class RabbitMqConfig {
         return new TopicExchange(QueueNames.DEVICE_EXCHANGE, true, false);
     }
 
-    //Device
-    @Bean
-    public Queue devicesQueue() {
-        return QueueBuilder.durable(QueueNames.DEVICES_QUEUE).build();
-    }
-
-    @Bean
-    public Binding devicesBinding() {
-        return BindingBuilder.bind(devicesQueue())
-                .to(deviceExchange())
-                .with(QueueNames.DEVICES_ROUTING_KEY);
-    }
-
     //Navigation
     @Bean
     public Queue navigationsQueue() {

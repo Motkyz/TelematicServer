@@ -21,8 +21,7 @@ repositories {
 dependencies {
     implementation(project(":shared"))
     implementation("org.springframework.boot:spring-boot-starter")
-    implementation("org.springframework.boot:spring-boot-starter-integration")
-    implementation("org.springframework.integration:spring-integration-ip")
+    implementation("io.netty:netty-all:4.1.125.Final")
     implementation("org.springframework.boot:spring-boot-starter-rabbitmq")
     implementation("tools.jackson.core:jackson-databind")
     compileOnly("org.projectlombok:lombok")

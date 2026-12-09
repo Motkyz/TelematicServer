@@ -1,6 +1,5 @@
 package org.example.receivermodule.infrastructure.outbound;
 
-import org.example.shared.dto.DeviceMessageDto;
 import org.example.shared.dto.NavigationMessageDto;
 import org.example.shared.messaging.QueueNames;
 import org.example.shared.port.out.MessagePublisher;
@@ -18,15 +17,6 @@ public class RabbitMessagePublisher implements MessagePublisher {
     @Autowired
     public RabbitMessagePublisher(RabbitTemplate rabbitTemplate) {
         this.rabbitTemplate = rabbitTemplate;
-    }
-
-    @Override
-    public void publishDevice(DeviceMessageDto message) {
-        rabbitTemplate.convertAndSend(
-                QueueNames.DEVICE_EXCHANGE,
-                QueueNames.DEVICES_ROUTING_KEY,
-                message
-        );
     }
 
     @Override
