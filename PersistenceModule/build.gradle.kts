@@ -21,6 +21,7 @@ repositories {
 dependencies {
     implementation(project(":shared"))
     implementation("org.springframework.boot:spring-boot-starter")
+    implementation("org.springframework.boot:spring-boot-starter-web")
     implementation("org.springframework.boot:spring-boot-starter-data-jpa")
     implementation("org.springframework.boot:spring-boot-starter-rabbitmq")
     implementation("tools.jackson.core:jackson-databind")

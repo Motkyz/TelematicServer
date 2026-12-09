@@ -4,6 +4,7 @@ import org.example.persistencemodule.infrastructure.outbound.entity.UserEntity;
 import org.example.shared.domain.DeviceModel;
 import lombok.experimental.UtilityClass;
 import org.example.persistencemodule.infrastructure.outbound.entity.DeviceEntity;
+import org.example.shared.dto.DeviceResponse;
 
 @UtilityClass
 public class DeviceMapper {
@@ -45,6 +46,26 @@ public class DeviceMapper {
                 entity.getInputMapper(),
                 entity.getCreatedAt(),
                 entity.getUpdatedAt()
+        );
+    }
+
+    public static DeviceResponse toResponse(DeviceModel model) {
+
+        return new DeviceResponse(
+                model.id(),
+                model.imeiName(),
+                model.userId(),
+                model.blackDate(),
+                model.licenseDate(),
+                model.password(),
+                model.lastSize(),
+                model.model(),
+                model.remark(),
+                model.state(),
+                model.lastActivity(),
+                model.inputMapper(),
+                model.createdAt(),
+                model.updatedAt()
         );
     }
 }

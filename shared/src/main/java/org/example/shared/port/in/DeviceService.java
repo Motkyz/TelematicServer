@@ -1,6 +1,7 @@
 package org.example.shared.port.in;
 
 import org.example.shared.domain.DeviceModel;
+import org.example.shared.dto.CreateDeviceRequest;
 
 import java.util.List;
 import java.util.UUID;
@@ -14,7 +15,7 @@ public interface DeviceService {
 
     List<DeviceModel> getByUserId(UUID userId);
 
-    DeviceModel create(DeviceModel device);
+    DeviceModel create(CreateDeviceRequest device);
 
     DeviceModel update(UUID id, DeviceModel device);
 
